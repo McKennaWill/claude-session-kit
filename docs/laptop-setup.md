@@ -8,8 +8,14 @@ Run this in a Claude Code session **on the owner's Windows laptop**, with the ow
 Goal: the laptop's global rules and session skills come from `https://github.com/McKennaWill/claude-session-kit`
 (public), refreshed when the laptop is online, and the last good local copy is used when it is not.
 
-1. **Look before changing anything.** Read `%USERPROFILE%\.claude\CLAUDE.md` if it exists and list
-   `%USERPROFILE%\.claude\skills\`. Tell the owner what is there.
+1. **Look before changing anything.** Take stock of `%USERPROFILE%\.claude\` (`CLAUDE.md`, `skills\`, the
+   permissions and hooks in `settings.json`), the laptop's own scheduled Claude tasks, and the open Claude Code
+   sessions and git worktrees, each with its branch and any uncommitted or unpushed work. Tell the owner what is
+   there; this list stays in the chat, never in the kit.
+   - **Save the work first.** With the owner's yes, push what exists only on the laptop to its own repository before
+     anything is replaced. Leave work that a running session is still changing to that session.
+   - **Sort laptop-only skills and lessons.** General ones go to the kit by pull request once it is cloned (in general terms, after
+     `python3 checks/privacy_check.py --staged`); project ones stay in that project's repository.
 2. **Clone** the repository to `%USERPROFILE%\claude-session-kit` (no sign-in needed).
 3. **Merge the laptop's own global rules, once.** If the laptop has a `CLAUDE.md` of its own: sort its lines into
    (a) already in `global/CLAUDE.md` or the working agreement, (b) general and missing, (c) about this laptop only.
@@ -27,5 +33,9 @@ Goal: the laptop's global rules and session skills come from `https://github.com
 6. **Prove it.** Run the task once by hand online; then once with the network off (or the remote URL made
    unreachable for the test) and show that the installed files are unchanged. Start a new session in another
    folder and check it sees the rules.
-7. Report what was installed, what was backed up and where, the scheduled task's name, and anything left for the
+7. **Move the sessions over.** A session started before the install keeps the rules it started with. List those
+   still open and say which to finish first and which can simply be restarted; close none without the owner's yes.
+   From then on a laptop session sends a general lesson to the kit as a cloud session does (working agreement,
+   *This kit's own rules, skills and lessons*).
+8. Report what was installed, what was backed up and where, the scheduled task's name, and anything left for the
    owner. Delete this file's line from the repository's to-do if there is one.
