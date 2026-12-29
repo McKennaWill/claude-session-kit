@@ -1,0 +1,21 @@
+name: Privacy check
+# This repository is public: nothing personal or secret may land in it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  privacy-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The check's own tests
+        run: python3 -m unittest discover -s checks -p 'test_*.py'
+      - name: Every file and every commit
+        run: python3 checks/privacy_check.py

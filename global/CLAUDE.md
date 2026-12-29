@@ -13,5 +13,11 @@ agreement below is the full text; the session skills beside it (`finish-a-sessio
   it, laptop or cloud; say so to the owner, who merges it. A lesson about one repository stays in that repository.
 - Where the working agreement says "beside this file", that is the `working-agreement` skill's folder
   (`repo-profile.md` is there).
+- **`claude-session-kit` is public.** Nothing personal or secret goes into it, in a file, a commit message or a
+  pull request: no names of people, addresses, email, phone numbers, account or device details, no keys, tokens or
+  passwords, no private project's code, data or findings. Write a lesson in general terms ("a scheduled run had no
+  repository attached"), never with who, where or which account. Run `python3 checks/privacy_check.py --staged`
+  before every commit there; CI runs the same check and a pull request can't merge without it. The check can't
+  recognise a name or a place, so read the diff as well.
 - **Offline is fine.** If `claude-session-kit` can't be reached, the copy already installed is the one to use.
 

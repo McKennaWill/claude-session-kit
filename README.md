@@ -55,6 +55,17 @@ then this plugin.
 A rule or lesson that would help in every repository comes here by pull request, from whichever session learned
 it. One about a single repository stays in that repository.
 
+## Keeping it clean (this repository is public)
+
+- `python3 checks/privacy_check.py` looks through every file and every commit for secrets (keys, tokens, private
+  keys, passwords with a value), personal details (email addresses, phone numbers, a person's folder in a path,
+  network addresses), files that usually hold secrets, binary files, and commits made under a real email address.
+  `--staged` checks only what is about to be committed. It prints where, never the matched text.
+- CI runs it on every pull request and on `main`; `main` takes changes only by pull request with that check green.
+- GitHub's own secret scanning and push protection are on as a second net.
+- No pattern recognises a person's name, a street or a private project: the rule in `global/CLAUDE.md` and reading
+  the diff cover those.
+
 ## Changing a skill
 
 Edit it here, raise `version` in `.claude-plugin/plugin.json`, and save the plugin to the Claude account again
