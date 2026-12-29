@@ -1,5 +1,5 @@
 {
   "name": "session-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "How the owner's Claude Code sessions work in any repository: wrapping up and handing off, running several items side by side, sweeping for stuck work, and the recurring reviews (process, security, features, ideas, UI, user guide)."
 }

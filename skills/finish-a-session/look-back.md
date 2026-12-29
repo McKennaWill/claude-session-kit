@@ -85,7 +85,8 @@ Where it goes (why: lessons only help if a future session reads them, and every 
 - Working side by side (g): into the lessons file on working side by side, with the same rules (combine, drop
   stale ones, one or two lines each), not into `CLAUDE.md`. A lesson that would change a step of
   `orchestrate-wave` or of this skill itself goes into the repository's own copy if it has one; else it is a
-  lesson plus a recommendation in the final message (a session can't edit the plugin's skills).
+  pull request to the kit's own repository (`working-agreement` → *This kit's own rules, skills and lessons*),
+  never an edit to the installed copy.
 - Smoother work (i): a lesson that changes how sessions work goes into the lessons file on git and sessions (or
   the topic file it fits), and a small fix to a repository's own skill or doc goes in this pull request. A
   change to a `CLAUDE.md` rule, a new skill or a new script is a recommendation in the final message (item 4)
@@ -105,6 +106,7 @@ and j that named a change, and give each exactly one landing:
 |---|---|
 | A habit a future session can follow by reading it | A lesson in its topic file (above) |
 | A small fix to a doc, a check's entry or a repository's own skill step | That fix, in this pull request |
+| A lesson that would hold in every repository, or a fault in a session-kit skill or the global rules | A pull request to the kit's own repository, in general terms (`working-agreement` → *This kit's own rules, skills and lessons*); say so in the final message |
 | Work of its own: a script, a new skill or skill step that needs thought, a `CLAUDE.md` rule, a CI change, a board habit | A row among the backlog's process proposals (its own section or label; default: a *How we work* section) |
 | Something only the owner can do (a setting, a permission rule, a scheduled task's prompt) | A row among the backlog's owner actions, or one more line on a row already there |
 

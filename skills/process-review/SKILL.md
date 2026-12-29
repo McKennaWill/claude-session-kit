@@ -106,7 +106,9 @@ With a goal as the argument, fill in that row only. Then look across the rows fo
   checks; titles, the progress list and archiving. Start from what changed in either since
   `<since>` (`git log --since=<since> -p -- <those files>`): a rule changed on one side only is the likeliest fault.
   A contradiction between two of the owner's rules is a question for step 6, not a fix; a gap or a stale line is
-  fixed in step 4, in the repository's own files only: a fault in a session-kit skill is a proposal.
+  fixed in step 4, in the repository's own files only: a fault in a session-kit skill, or a lesson that holds in
+  every repository, is a pull request to the kit's own repository (`working-agreement` → *This kit's own rules,
+  skills and lessons*).
 - **Capture that isn't happening:** sample five pull requests merged since `<since>` by sessions that ran
   `finish-a-session`. Did each leave a lesson, a process row or "no process findings"? A small session's short answer
   ("nothing cost more than ten minutes or was done twice") is a full answer: look at whether it was true (a second CI
