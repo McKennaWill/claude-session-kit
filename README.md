@@ -68,5 +68,7 @@ it. One about a single repository stays in that repository.
 
 ## Changing a skill
 
-Edit it here, raise `version` in `.claude-plugin/plugin.json`, and save the plugin to the Claude account again
-(from a Claude Code session: "save this plugin to my account").
+By pull request to this repository, from whichever session found the need (the rule is in
+`skills/working-agreement/SKILL.md` → *This kit's own rules, skills and lessons*). Raise `version` in
+`.claude-plugin/plugin.json`. Once merged, the next new cloud session has it; the laptop has it after its next
+pull; a copy saved to the Claude account as a plugin has it only after it is saved again.

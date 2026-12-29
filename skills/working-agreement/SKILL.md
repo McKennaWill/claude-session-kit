@@ -34,6 +34,26 @@ session-kit skill. For a fact it doesn't give:
 Never invent a board, a lessons folder or a review log in a repository that has none without the owner's yes: ask
 once, with the default layout as the recommended option.
 
+## This kit's own rules, skills and lessons
+
+The source of this file, the global rules and every session-kit skill is one public repository,
+`McKennaWill/claude-session-kit`. What a session reads is an installed copy.
+
+- **Never edit the installed copy** (`~/.claude/CLAUDE.md`, `~/.claude/skills/<name>`, or the plugin): the next
+  install overwrites it, and no other session would see the change.
+- **A lesson that would hold in every repository, or a fault in a session-kit skill, goes to that repository as a
+  pull request**, from whichever session met it, cloud or laptop: a rule in `global/CLAUDE.md`, a procedure in the
+  skill's own file, a new profile key in `repo-profile.md`. Attach the repository with push access where the
+  session can; where it can't, put the exact text to add in the final message for the owner. Raise `version` in
+  `.claude-plugin/plugin.json` when a skill changes. The owner merges it.
+- **It is public.** Write the lesson in general terms, with nothing personal, secret or particular to a private
+  project, and run `python3 checks/privacy_check.py --staged` before the commit; its CI runs the same check.
+- **A lesson about one repository stays in that repository** (its lessons folder, its `CLAUDE.md`, its own skills).
+  In doubt, it stays there, and the pull request to the kit waits until a second repository has needed it.
+- **How a change arrives:** a cloud session installs the latest at its start, so a merged change reaches the next
+  new session, not ones already running; the laptop takes it at its next pull, and offline keeps using the copy
+  it has. A copy saved as a plugin changes only when it is saved again.
+
 ## Asking the owner
 
 - One decision per question, as a pop-up (`AskUserQuestion`), the recommended option first, with pros and cons for
