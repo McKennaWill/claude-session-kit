@@ -86,6 +86,8 @@ once, with the default layout as the recommended option.
   messages go in a file (`git commit -F`). No model names in commits, pull requests or docs.
 - Never force-push, never push an empty commit to start CI, never skip, disable or loosen a test to get green.
 - Open pull requests as drafts; mark ready when the local checks pass. Batch fixes into one push to a ready PR.
+  Marking ready: the repository's script if the profile names one; in a cloud session
+  `gh api -X POST repos/<owner>/<repo>/pulls/<n>/ccr/ready_for_review`; else `gh pr ready <n>`; else ask the owner.
 - **Merge only what is pre-approved**: a kind of pull request the repository's `CLAUDE.md` or profile says may be
   merged without asking, or one the owner said to merge in this session, and only with CI green on the latest
   commit. Otherwise leave it ready and tell the owner.
