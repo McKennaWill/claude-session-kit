@@ -33,6 +33,28 @@ falls back to the defaults, and offers to write the profile at its end.
 The owner in the session, then the repository's `CLAUDE.md` and its own skills of the same name, then the profile,
 then this plugin.
 
+## How it reaches a session
+
+- **Cloud sessions**: the environment's setup script clones this repository (it is public for that reason) and runs
+  `install.sh`, which writes `~/.claude/CLAUDE.md` from `global/CLAUDE.md` plus the working agreement, and copies
+  the skills to `~/.claude/skills/`. A repository's own skill of the same name is left to win. The lines for the
+  setup script:
+
+  ```bash
+  rm -rf /tmp/session-kit
+  git clone -q --depth 1 https://github.com/McKennaWill/claude-session-kit /tmp/session-kit \
+    && bash /tmp/session-kit/install.sh "$PWD" || echo "session-kit: not installed"
+  ```
+- **The laptop**: keeps a clone, pulls it daily and at sign-in, and runs the installer after a pull that worked.
+  Offline, the pull fails and the copy already installed stays in use. Set-up: `docs/laptop-setup.md`.
+- **As a plugin** (`/session-kit:<skill>`): the same folder is a Claude Code plugin and can be saved to the Claude
+  account from a session on a computer.
+
+## Lessons
+
+A rule or lesson that would help in every repository comes here by pull request, from whichever session learned
+it. One about a single repository stays in that repository.
+
 ## Changing a skill
 
 Edit it here, raise `version` in `.claude-plugin/plugin.json`, and save the plugin to the Claude account again
